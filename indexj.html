@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JAMstack PDF Generator</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <style>
+        :root {
+            --primary: #0d6efd;
+            --secondary: #6c757d;
+            --light: #f8f9fa;
+            --dark: #212529;
+        }
+        
+        .hero-section {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1497215728101-856f4ea42174?ixlib=rb-4.0.3&auto=format&fit=crop&w=1500&q=80');
+            background-size: cover;
+            background-position: center;
+            padding: 7rem 0;
+            color: white;
+        }
+        
+        .feature-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-5px);
+            transition: transform 0.3s ease;
+        }
+        
+        .testimonial-img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+        
+        footer {
+            background-color: var(--dark);
+            color: white;
+        }
+        
+        #pdf-preview {
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            min-height: 500px;
+            width: 100%;
+        }
+        
+        .pdf-controls {
+            background-color: var(--light);
+            padding: 1rem;
+            border-radius: 5px;
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">JAMstack PDF Generator</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#features">Features</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">Contact</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section text-center">
+        <div class="container">
+            <h1 class="display-4 fw-bold mb-4">JAMstack PDF Generation</h1>
+            <p class="lead mb-4">Generate PDFs directly in the browser using JAMstack principles</p>
+            <button id="generate-pdf" class="btn btn-primary btn-lg me-2">
+                <i class="bi bi-file-earmark-pdf"></i> Generate PDF
+            </button>
+            <a href="#features" class="btn btn-outline-light btn-lg">Learn More</a>
+        </div>
+    </section>
+
+    <!-- PDF Controls -->
+    <section class="py-4 bg-light">
+        <div class="container">
+            <div class="pdf-controls">
+                <div class="row align-items-center">
+                    <div class="col-md-6">
+                        <h4 class="mb-0">PDF Generation Options</h4>
+                    </div>
+                    <div class="col-md-6 text-end">
+                        <div class="form-check form-switch d-inline-block me-3">
+                            <input class="form-check-input" type="checkbox" id="include-images" checked>
+                            <label class="form-check-label" for="include-images">Include Images</label>
+                        </div>
+                        <button id="download-pdf" class="btn btn-success" disabled>
+                            <i class="bi bi-download"></i> Download PDF
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Content Section -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12">
+                    <div id="pdf-content">
+                        <!-- This is the content that will be converted to PDF -->
+                        <div class="text-center mb-5">
+                            <h2 class="fw-bold">Our Features</h2>
+                            <p class="lead text-muted">Discover what makes our service unique</p>
+                        </div>
+                        
+                        <div class="row g-4">
+                            <div class="col-md-4">
+                                <div class="card h-100 card-hover shadow-sm">
+                                    <div class="card-body text-center p-4">
+                                        <div class="feature-icon">
+                                            <i class="bi bi-lightning-charge"></i>
+                                        </div>
+                                        <h4 class="card-title">Fast Performance</h4>
+                                        <p class="card-text">Optimized for speed and efficiency, ensuring the best user experience.</p>
+                                        <a href="#" class="btn btn-outline-primary">Learn more</a>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-4">
+                                <div class="card h-100 card-hover shadow-sm">
+                                    <div class="card-body text-center p-4">
+                                        <div class="feature-icon">
+                                            <i class="bi bi-shield-check"></i>
+                                        </div>
+                                        <h4 class="card-title">Secure & Reliable</h4>
+                                        <p class="card-text">Enterprise-grade security that keeps your data protected at all times.</p>
+                                        <a href="#" class="btn btn-outline-primary">Learn more</a>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-4">
+                                <div class="card h-100 card-hover shadow-sm">
+                                    <div class="card-body text-center p-4">
+                                        <div class="feature-icon">
+                                            <i class="bi bi-phone"></i>
+                                        </div>
+                                        <h4 class="card-title">Mobile Friendly</h4>
+                                        <p class="card-text">Responsive design that works on any device, anywhere.</p>
+                                        <a href="#" class="btn btn-outline-primary">Learn more</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-5 pt-5">
+                            <div class="row align-items-center">
+                                <div class="col-lg-6">
+                                    <h2 class="fw-bold mb-4">About Our Company</h2>
+                                    <p class="lead mb-4">We've been helping businesses transform their digital presence since 2010.</p>
+                                    <p>Our team of experts is dedicated to delivering high-quality solutions that meet your specific needs. With a focus on innovation and customer satisfaction, we've helped hundreds of clients achieve their goals.</p>
+                                    <div class="d-flex mt-4">
+                                        <div class="me-4">
+                                            <h4>500+</h4>
+                                            <p class="text-muted">Clients</p>
+                                        </div>
+                                        <div class="me-4">
+                                            <h4>120+</h4>
+                                            <p class="text-muted">Projects</p>
+                                        </div>
+                                        <div>
+                                            <h4>15+</h4>
+                                            <p class="text-muted">Awards</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-lg-6">
+                                    <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Team meeting" class="img-fluid rounded shadow">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4 mb-lg-0">
+                    <h5 class="text-white mb-4">JAMstack PDF</h5>
+                    <p class="text-muted">Generating PDFs using client-side JAMstack principles.</p>
+                    <div class="d-flex mt-4">
+                        <a href="#" class="text-light me-3"><i class="bi bi-github"></i></a>
+                        <a href="#" class="text-light me-3"><i class="bi bi-twitter"></i></a>
+                        <a href="#" class="text-light"><i class="bi bi-linkedin"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4 mb-md-0">
+                    <h5 class="text-white mb-4">Resources</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="https://jamstack.org" class="text-muted text-decoration-none">JAMstack.org</a></li>
+                        <li class="mb-2"><a href="https://github.com" class="text-muted text-decoration-none">GitHub</a></li>
+                        <li class="mb-2"><a href="https://jsPDF.com" class="text-muted text-decoration-none">jsPDF Documentation</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <h5 class="text-white mb-4">Contact</h5>
+                    <ul class="list-unstyled text-muted">
+                        <li class="mb-2">123 JAMstack Avenue</li>
+                        <li class="mb-2">San Francisco, CA 94107</li>
+                        <li class="mb-2">info@jamstackpdf.com</li>
+                        <li>(123) 456-7890</li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="my-4 bg-secondary">
+            <div class="row align-items-center">
+                <div class="col-md-6 text-center text-md-start">
+                    <p class="text-muted mb-0">&copy; 2023 JAMstack PDF Generator. All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-center text-md-end">
+                    <a href="#" class="text-muted text-decoration-none me-3">Privacy Policy</a>
+                    <a href="#" class="text-muted text-decoration-none">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- jsPDF library (client-side PDF generation) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // Initialize jsPDF
+        const { jsPDF } = window.jspdf;
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const generateBtn = document.getElementById('generate-pdf');
+            const downloadBtn = document.getElementById('download-pdf');
+            const includeImages = document.getElementById('include-images');
+            let generatedPdf = null;
+
+            generateBtn.addEventListener('click', generatePDF);
+            downloadBtn.addEventListener('click', downloadPDF);
+
+            async function generatePDF() {
+                generateBtn.disabled = true;
+                generateBtn.innerHTML = '<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Generating...';
+                
+                try {
+                    const element = document.getElementById('pdf-content');
+                    
+                    // Use html2canvas to capture the content as an image
+                    const canvas = await html2canvas(element, {
+                        scale: 2,
+                        useCORS: true,
+                        logging: false,
+                        allowTaint: true
+                    });
+                    
+                    const imgData = canvas.toDataURL('image/jpeg', 1.0);
+                    
+                    // Calculate PDF dimensions
+                    const imgWidth = canvas.width;
+                    const imgHeight = canvas.height;
+                    
+                    const pdfWidth = imgWidth / 4;  // Adjust for better scaling
+                    const pdfHeight = (imgHeight * pdfWidth) / imgWidth;
+                    
+                    // Create PDF
+                    const pdf = new jsPDF({
+                        orientation: pdfHeight > pdfWidth ? 'portrait' : 'landscape',
+                        unit: 'px',
+                        format: [pdfWidth, pdfHeight]
+                    });
+                    
+                    pdf.addImage(imgData, 'JPEG', 0, 0, pdfWidth, pdfHeight);
+                    
+                    generatedPdf = pdf;
+                    downloadBtn.disabled = false;
+                    
+                    // Show success message
+                    showAlert('PDF generated successfully! Click Download PDF to save it.', 'success');
+                    
+                } catch (error) {
+                    console.error('Error generating PDF:', error);
+                    showAlert('Error generating PDF. Please try again.', 'danger');
+                } finally {
+                    generateBtn.disabled = false;
+                    generateBtn.innerHTML = '<i class="bi bi-file-earmark-pdf"></i> Generate PDF';
+                }
+            }
+
+            function downloadPDF() {
+                if (generatedPdf) {
+                    generatedPdf.save('jamstack-document.pdf');
+                }
+            }
+
+            function showAlert(message, type) {
+                // Remove any existing alerts
+                const existingAlert = document.querySelector('.alert');
+                if (existingAlert) {
+                    existingAlert.remove();
+                }
+                
+                // Create alert element
+                const alert = document.createElement('div');
+                alert.className = `alert alert-${type} alert-dismissible fade show`;
+                alert.role = 'alert';
+                alert.innerHTML = `
+                    ${message}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                `;
+                
+                // Insert alert after the PDF controls
+                const pdfControls = document.querySelector('.pdf-controls');
+                pdfControls.parentNode.insertBefore(alert, pdfControls.nextSibling);
+                
+                // Auto dismiss after 5 seconds
+                setTimeout(() => {
+                    if (alert.parentNode) {
+                        alert.classList.remove('show');
+                        setTimeout(() => alert.remove(), 150);
+                    }
+                }, 5000);
+            }
+        });
+    </script>
+</body>
+</html>
